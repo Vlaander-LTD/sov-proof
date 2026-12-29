@@ -6,3 +6,5 @@ release has been made, so no image exists at `ghcr.io/vlaander-ltd/sov-eval`.
 
 If one is published later, it will stop working 30 days after it is built, its symbols will be stripped,
 and it will be for evaluation only, not production. A licence is at https://www.vlaander.com/products/sov/.
+
+To review SOV before buying, read the [SOV product page](https://www.vlaander.com/products/sov/), [claims](../CLAIMS.md) and [open findings](../OPEN-FINDINGS.md). **[License the full SOV engine — 2,400 USDC →](https://www.vlaander.com/products/sov/)**

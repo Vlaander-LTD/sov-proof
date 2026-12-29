@@ -5,7 +5,20 @@ C++20 reference implementation that attests where payment data is stored, seals 
 > **Maturity.** A reference implementation, not a production deployment. The findings from Vlaander's review that the earlier source left open are fixed in the source you receive (commit 60d78fc, 10 October 2026): the witness and provenance tools no longer derive signing keys from a public character and refuse to run without a key file or PKCS#11 token; the central plane no longer lets an unsigned empty posture replace the signed violation count; signed heads and proofs no longer recompute the whole tree; and payload hashes use a secret per-tenant key instead of a static salt. Medium-severity findings remain open and are listed under Pending below, among them that residency is taken as declared, that the verifier does not require a witness signature, and that the central plane serves plain HTTP.
 
 **Status:** Available
-**Licence and price:** https://www.vlaander.com/products/sov/ ("License this")
+**Licence and price:** **2,400 USDC**, paid once. **[License the full SOV engine — 2,400 USDC →](https://www.vlaander.com/products/sov/)**
+
+One-time payment in USDC on Polygon PoS. Perpetual, non-exclusive source-code licence for one company: source archive, tests and audit artefacts. Vlaander keeps ownership. No updates, support or hosted service. The invoice adds 1–99 cents to make its amount unique.
+
+**Built for:** Banks, payment switches, payment service providers and supervisory-technology vendors.
+
+| At a glance | Details |
+|---|---|
+| Design | Out-of-band inventory scan; keyed hashes; RFC 6962 transparency log; standalone Ed25519 verifier. |
+| Verification | With the evidence bundle and the operator's public key, scg_verify reports VERIFIED; changing one sealed field makes verification fail. |
+| Status | Reference implementation. Residency comes from the region declared in the inventory and is not independently checked. |
+
+Read the [measured claims](CLAIMS.md), [open findings](OPEN-FINDINGS.md) and [Licence Agreement](https://www.vlaander.com/checkout/licence/) before buying. The engine cannot be run before purchase. Prefer to buy through an agent? Use MCP `https://api.vlaander.com/mcp` or the [A2A agent card](https://www.vlaander.com/.well-known/agent-card.json).
+
 **Source archive SHA-256 (what a licensee receives):** `ae90baefbae2b98d88ddb2b5ebc79d9ffa4c7f53725b682f57c40f1ccde1c873`
 
 ## What this engine is
@@ -19,6 +32,27 @@ It works out of band. An inventory scanner reads exports that list where stored 
 Attestations go into a hash-chained, signed ledger and an RFC 6962 Merkle transparency log. The source also includes a witness service, an N-of-M witness quorum, threshold co-signed tree heads, a multi-tenant central plane with an HTTP API, a return renderer, and a standalone verifier that checks a record's inclusion proof and the operator's Ed25519 signature on the root.
 
 The verifier proves that a record was attested and sealed under the operator's key. It does not re-run the policy, require a witness signature, or confirm that the region declared in the inventory is true.
+
+## What a supervisor can verify
+
+```text
+Inventory export (locator, region, data class, content reference)
+  -> classification and residency policy
+  -> attestation containing HMAC-SHA-256 keyed hashes and metadata, no payload
+  -> hash-chained signed ledger + RFC 6962 Merkle transparency log
+  -> scg_verify with the evidence bundle and the operator's public Ed25519 key
+```
+
+| Check | Standalone verifier |
+|---|---|
+| Record was attested and included under a root signed by the operator | Yes |
+| A sealed field was changed after attestation | Verification fails |
+| Residency policy was applied correctly | No; it does not re-run the policy |
+| A witness also signed the root | Not required |
+| The declared storage region is physically true | No |
+
+For a deployment outside Nigeria, the operator supplies its own policy, geo-resolver and return-renderer modules. The return schema for the CBN submission is still a draft.
+Source: [SOV product page](https://www.vlaander.com/products/sov/) and [CLAIMS.md](CLAIMS.md).
 
 ## What is public here, and what is not
 
@@ -54,7 +88,8 @@ After purchase, check the archive you receive. The benchmark tools named on the 
 the source, so you can rerun the measurements on your own hardware.
 
 ```bash
-sha256sum SOV.tar.gz   # must equal source_sha256 in catalog.json and in Schedule 1
+# Replace SOV.tar.gz with the file name of the archive you downloaded.
+echo "ae90baefbae2b98d88ddb2b5ebc79d9ffa4c7f53725b682f57c40f1ccde1c873  SOV.tar.gz" | sha256sum -c -
 ```
 
 ## Claims and findings
@@ -66,6 +101,18 @@ sha256sum SOV.tar.gz   # must equal source_sha256 in catalog.json and in Schedul
 ## Security
 
 See [`SECURITY.md`](SECURITY.md). Do not report vulnerabilities in public issues.
+
+## License the full SOV engine
+
+**[SOV: review the engine and license the source — 2,400 USDC →](https://www.vlaander.com/products/sov/)**
+
+1. Read the scope and open findings on the [SOV product page](https://www.vlaander.com/products/sov/).
+2. Sign in, give the buying company's details and accept the Licence Agreement. An authorised agent can instead order through `https://api.vlaander.com/mcp`.
+3. Pay the exact amount on the invoice in USDC on Polygon PoS, then verify the delivered archive against its SHA-256.
+
+Separate engines for adjacent problems (not pre-integrated): [CNG — clearing and settlement](https://www.vlaander.com/products/cng/) · [MOB — stablecoin payments router](https://www.vlaander.com/products/mob/) · [PRI — proof of authorship](https://www.vlaander.com/products/pri/).
+
+Questions before buying: [sales@vlaander.com](mailto:sales@vlaander.com).
 
 ---
 
